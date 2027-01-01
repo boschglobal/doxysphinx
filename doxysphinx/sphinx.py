@@ -74,4 +74,8 @@ class SphinxHtmlBuilderDirectoryMapper:
     def _map_relative(self, path: Path) -> Path:
         relative_source_path = path_resolve(path).relative_to(path_resolve(self.source))
         output_path = path_resolve(self.output) / relative_source_path
-        return output_path.relative_to(Path.cwd())
+        try:
+            return output_path.relative_to(Path.cwd())
+        except ValueError:
+            # the output isn't below the current directory, so only the absolute path can be used
+            return output_path

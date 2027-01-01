@@ -136,3 +136,23 @@ def test_directory_mapper_works_correctly_with_simulated_pace_env(source, expect
     mapper = SphinxHtmlBuilderDirectoryMapper(Path.cwd(), Path.cwd() / "build/aca5/generated/docs/final")
     mapped = mapper.map(Path(source))
     assert mapped == expected
+
+
+@pytest.mark.parametrize("absolute_source", [True, False])
+@pytest.mark.parametrize("absolute_output", [True, False])
+@pytest.mark.parametrize("absolute_path", [True, False])
+def test_directory_mapper_works_with_output_outside_of_cwd(
+    tmp_path, monkeypatch, absolute_source, absolute_output, absolute_path
+):
+    root = tmp_path.resolve()
+    project = root / "project"
+    project.mkdir()
+    monkeypatch.chdir(project)
+
+    mapper = SphinxHtmlBuilderDirectoryMapper(
+        project if absolute_source else Path("."),
+        root / "build" if absolute_output else Path("../build"),
+    )
+    mapped = mapper.map(project / "doxygen/html" if absolute_path else Path("doxygen/html"))
+
+    assert mapped == root / "build/doxygen/html"
