@@ -212,7 +212,7 @@ class Cleaner:
             generated documentation is.
         """
         resource_target_dir = self._dir_mapper.map(doxygen_html_dir)
-        deleted_resources = self._resource_provider.cleanup_resources(resource_target_dir)
+        deleted_resources = self._resource_provider.cleanup_resources(doxygen_html_dir)
         self._logger.info(f"deleted {len(deleted_resources)} resource-files from {resource_target_dir}")
 
         deleted_rsts = self._cleanup(doxygen_html_dir)
